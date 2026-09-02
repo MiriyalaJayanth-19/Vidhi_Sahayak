@@ -1,43 +1,47 @@
+"use client";
+
+import Link from "next/link";
+
 export default function LawyerInvoicesPage() {
   const invoices = [
-    { no: "INV-4452", date: "2025-10-12", client: "Meera Shah", service: "Document Draft", amount: 3500, status: "Paid" },
-    { no: "INV-4418", date: "2025-09-29", client: "Anil Singh", service: "Affidavit Guidance", amount: 1500, status: "Paid" },
-    { no: "INV-4403", date: "2025-09-18", client: "Ravi Kumar", service: "Consultation", amount: 1200, status: "Paid" },
+    { id: "INV-2026-089", client: "Suresh Reddy", date: "Sep 01, 2026", amount: "₹499", status: "Paid" },
+    { id: "INV-2026-088", client: "Meera Nair", date: "Aug 29, 2026", amount: "₹499", status: "Paid" },
+    { id: "INV-2026-087", client: "Anil Kulkarni", date: "Aug 25, 2026", amount: "₹499", status: "Paid" },
   ];
-  return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-2xl font-semibold">Invoices</h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">View and download your invoices.</p>
 
-      <div className="mt-6 overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b bg-zinc-50 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-              <th className="px-3 py-2">Invoice #</th>
-              <th className="px-3 py-2">Date</th>
-              <th className="px-3 py-2">Client</th>
-              <th className="px-3 py-2">Service</th>
-              <th className="px-3 py-2">Amount</th>
-              <th className="px-3 py-2">Status</th>
-              <th className="px-3 py-2">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {invoices.map((inv) => (
-              <tr key={inv.no} className="border-b last:border-0 dark:border-zinc-800">
-                <td className="px-3 py-2 font-mono text-xs">{inv.no}</td>
-                <td className="px-3 py-2">{inv.date}</td>
-                <td className="px-3 py-2">{inv.client}</td>
-                <td className="px-3 py-2">{inv.service}</td>
-                <td className="px-3 py-2">₹{inv.amount}</td>
-                <td className="px-3 py-2">{inv.status}</td>
-                <td className="px-3 py-2">
-                  <button className="rounded border px-2 py-1 text-xs hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">Download</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+  return (
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <div className="flex items-center justify-between">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">Tax &amp; Billing</span>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight mt-1">Legal Fee Invoices</h1>
+        </div>
+        <Link href="/dashboard/lawyer" className="text-xs font-semibold text-violet-600 hover:text-violet-700">
+          ← Back to Dashboard
+        </Link>
+      </div>
+
+      <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+        <div className="divide-y divide-slate-100">
+          {invoices.map((inv) => (
+            <div key={inv.id} className="py-4 first:pt-0 last:pb-0 flex items-center justify-between">
+              <div>
+                <p className="text-xs font-bold text-slate-900">{inv.id} — {inv.client}</p>
+                <p className="text-[11px] text-slate-400">{inv.date} • Consultation Fee</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-black text-slate-900">{inv.amount}</span>
+                <button
+                  type="button"
+                  onClick={() => alert(`Downloading Invoice ${inv.id}...`)}
+                  className="rounded-full border border-slate-200 px-4 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  Download PDF
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -1,51 +1,53 @@
+"use client";
+
+import Link from "next/link";
+
 export default function LawyerCasesPage() {
   const cases = [
-    { id: "C-1021", title: "Sale Deed Dispute", client: "Ravi Kumar", status: "Open", updated: "2025-10-18" },
-    { id: "C-1019", title: "Rental Agreement Draft", client: "Meera Shah", status: "In progress", updated: "2025-10-15" },
-    { id: "C-1007", title: "Affidavit for Name Change", client: "Anil Singh", status: "Closed", updated: "2025-09-27" },
+    { id: "CAS-891", client: "Suresh Reddy", type: "Property Deed Review", status: "Active", date: "Today, 4:00 PM", fee: "₹499" },
+    { id: "CAS-892", client: "Meera Nair", type: "Rental Dispute Consultation", status: "Scheduled", date: "Tomorrow, 11:30 AM", fee: "₹499" },
+    { id: "CAS-885", client: "Anil Kulkarni", type: "Affidavit Verification", status: "Completed", date: "Yesterday", fee: "₹499" },
   ];
-  return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-2xl font-semibold">Cases</h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Track and manage your matters.</p>
 
-      <div className="mt-6 flex items-center gap-2">
-        <input placeholder="Search cases..." className="w-full max-w-sm rounded-md border bg-transparent px-3 py-2 text-sm outline-none dark:border-zinc-800" />
-        <select className="rounded-md border bg-transparent px-2 py-2 text-sm outline-none dark:border-zinc-800">
-          <option>All</option>
-          <option>Open</option>
-          <option>In progress</option>
-          <option>Closed</option>
-        </select>
+  return (
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <div className="flex items-center justify-between">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">Client Consultations</span>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight mt-1">Active Client Cases</h1>
+        </div>
+        <Link href="/dashboard/lawyer" className="text-xs font-semibold text-violet-600 hover:text-violet-700">
+          ← Back to Dashboard
+        </Link>
       </div>
 
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b bg-zinc-50 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-              <th className="px-3 py-2">Case ID</th>
-              <th className="px-3 py-2">Title</th>
-              <th className="px-3 py-2">Client</th>
-              <th className="px-3 py-2">Status</th>
-              <th className="px-3 py-2">Last updated</th>
-              <th className="px-3 py-2">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {cases.map((c) => (
-              <tr key={c.id} className="border-b last:border-0 dark:border-zinc-800">
-                <td className="px-3 py-2 font-mono text-xs">{c.id}</td>
-                <td className="px-3 py-2">{c.title}</td>
-                <td className="px-3 py-2">{c.client}</td>
-                <td className="px-3 py-2">{c.status}</td>
-                <td className="px-3 py-2">{c.updated}</td>
-                <td className="px-3 py-2">
-                  <button className="rounded border px-2 py-1 text-xs hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">Open</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+        <div className="divide-y divide-slate-100">
+          {cases.map((c) => (
+            <div key={c.id} className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono font-bold text-violet-700">{c.id}</span>
+                  <span className="text-sm font-bold text-slate-900">{c.client}</span>
+                  <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                    {c.status}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 mt-1">{c.type} • {c.date}</p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-black text-slate-900">{c.fee}</span>
+                <button
+                  type="button"
+                  className="rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  Join Meeting
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

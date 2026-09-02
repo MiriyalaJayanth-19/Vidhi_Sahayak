@@ -7,7 +7,6 @@ import { useAuth } from "@/contexts/AuthContext";
 
 const navItems = [
   { href: "/", label: "Home" },
-  { href: "/categories", label: "Legal Topics" },
   { href: "/consultation", label: "Talk to Lawyer" },
   { href: "/documents", label: "Documents" },
   { href: "/chat", label: "AI Counsel" },

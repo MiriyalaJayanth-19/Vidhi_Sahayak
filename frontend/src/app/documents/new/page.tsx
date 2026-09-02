@@ -29,14 +29,14 @@ const SPEC_FIELDS: Record<string, Array<{ key: string; label: string; placeholde
     { key: "seller", label: "Seller Name" },
     { key: "buyer", label: "Buyer Name" },
     { key: "propertyDesc", label: "Property Description", placeholder: "Survey/Plot no., area, location" },
-    { key: "consideration", label: "Consideration (Amount)" },
+    { key: "consideration", label: "Consideration Amount (INR)" },
   ],
   rental: [
     { key: "landlord", label: "Landlord Name" },
     { key: "tenant", label: "Tenant Name" },
     { key: "premises", label: "Premises Address" },
     { key: "term", label: "Term (months)" },
-    { key: "rent", label: "Monthly Rent" },
+    { key: "rent", label: "Monthly Rent (INR)" },
   ],
   affidavit: [
     { key: "purpose", label: "Affidavit Purpose", placeholder: "Name change / Lost document / Address proof" },
@@ -51,12 +51,12 @@ const SPEC_FIELDS: Record<string, Array<{ key: string; label: string; placeholde
   agreement: [
     { key: "partyA", label: "Party A" },
     { key: "partyB", label: "Party B" },
-    { key: "scope", label: "Scope/Services" },
-    { key: "payment", label: "Payment/Fees" },
+    { key: "scope", label: "Scope / Services" },
+    { key: "payment", label: "Payment / Fees" },
   ],
   copyright: [
-    { key: "owner", label: "Owner/Website Name" },
-    { key: "work", label: "Work/Content Description" },
+    { key: "owner", label: "Owner / Website Name" },
+    { key: "work", label: "Work / Content Description" },
     { key: "year", label: "Year of Publication" },
   ],
 };
@@ -75,60 +75,63 @@ function Template({
     switch (slug) {
       case "land":
         return [
-          `SALE/TRANSFER AGREEMENT — ${common.city || ""}, dated ${common.date}`,
-          `Seller: ${spec.seller || ""}  Buyer: ${spec.buyer || ""}`,
-          `Property: ${spec.propertyDesc || ""}`,
-          `Consideration: ₹${spec.consideration || ""}`,
-          `Both parties agree to execute and register the final deed at the Sub‑Registrar office.`,
+          `SALE/TRANSFER AGREEMENT — ${common.city || "[CITY]"}, dated ${common.date}`,
+          `Seller: ${spec.seller || "[SELLER NAME]"}  Buyer: ${spec.buyer || "[BUYER NAME]"}`,
+          `Property: ${spec.propertyDesc || "[PROPERTY DESCRIPTION]"}`,
+          `Consideration Amount: ₹${spec.consideration || "[AMOUNT]"}`,
+          `Both parties agree to execute and register the final deed at the Sub-Registrar office as required under Indian Registration Act, 1908.`,
         ];
       case "rental":
         return [
           `RENTAL AGREEMENT — dated ${common.date}`,
-          `Landlord: ${spec.landlord || ""}  Tenant: ${spec.tenant || ""}`,
-          `Premises: ${spec.premises || ""}`,
-          `Term: ${spec.term || ""} months  Rent: ₹${spec.rent || ""}/month`,
-          `Tenant shall maintain the premises; either party may terminate with notice as per terms.`,
+          `Landlord: ${spec.landlord || "[LANDLORD NAME]"}  Tenant: ${spec.tenant || "[TENANT NAME]"}`,
+          `Premises: ${spec.premises || "[PREMISES ADDRESS]"}`,
+          `Term: ${spec.term || "[TERM]"} months  Rent: ₹${spec.rent || "[RENT]"}/month`,
+          `Tenant shall maintain the premises; either party may terminate with notice as per agreed terms.`,
         ];
       case "affidavit":
         return [
-          `AFFIDAVIT — ${common.city || ""}, dated ${common.date}`,
-          `${common.applicantName || ""}, residing at ${common.address || ""}, solemnly declares:`,
-          `1) ${spec.purpose || ""}`,
-          `2) ${spec.statement1 || ""}`,
-          `3) ${spec.statement2 || ""}`,
-          `I affirm the above are true to the best of my knowledge and belief.`,
+          `AFFIDAVIT — ${common.city || "[CITY]"}, dated ${common.date}`,
+          `${common.applicantName || "[APPLICANT NAME]"}, residing at ${common.address || "[ADDRESS]"}, solemnly declares:`,
+          `1) Purpose: ${spec.purpose || "[PURPOSE]"}`,
+          `2) ${spec.statement1 || "[STATEMENT 1]"}`,
+          `3) ${spec.statement2 || "[STATEMENT 2]"}`,
+          `I affirm that the above statements are true and correct to the best of my knowledge and belief.`,
         ];
       case "income-declaration":
         return [
-          `INCOME SELF‑DECLARATION — dated ${common.date}`,
-          `I, ${common.applicantName || ""}, as ${spec.relation || ""}, declare my/our annual income is ₹${spec.annualIncome || ""}.`,
-          `This declaration is submitted to ${spec.forUse || ""}.`,
+          `INCOME SELF-DECLARATION — dated ${common.date}`,
+          `I, ${common.applicantName || "[APPLICANT NAME]"}, as ${spec.relation || "[RELATION]"}, declare my/our annual income is ₹${spec.annualIncome || "[INCOME]"}.`,
+          `This declaration is submitted to ${spec.forUse || "[PURPOSE / INSTITUTION]"}.`,
         ];
       case "agreement":
         return [
           `SERVICE AGREEMENT — dated ${common.date}`,
-          `Parties: ${spec.partyA || ""} and ${spec.partyB || ""}`,
-          `Scope: ${spec.scope || ""}`,
-          `Payment: ${spec.payment || ""}`,
-          `Term & termination as mutually agreed; disputes subject to local jurisdiction.`,
+          `Parties: ${spec.partyA || "[PARTY A]"} and ${spec.partyB || "[PARTY B]"}`,
+          `Scope of Work: ${spec.scope || "[SCOPE]"}`,
+          `Payment Terms: ${spec.payment || "[PAYMENT TERMS]"}`,
+          `Term & termination as mutually agreed; disputes subject to local Indian jurisdiction.`,
         ];
       case "copyright":
         return [
-          `COPYRIGHT NOTICE — ${spec.year || ""} ${spec.owner || ""}. All rights reserved.`,
-          `This notice covers: ${spec.work || ""}. Unauthorized copying, reproduction or distribution is prohibited.`,
+          `COPYRIGHT NOTICE — © ${spec.year || "[YEAR]"} ${spec.owner || "[OWNER NAME]"}. All rights reserved.`,
+          `This notice covers: ${spec.work || "[WORK DESCRIPTION]"}. Unauthorized copying, reproduction or distribution is strictly prohibited under Indian Copyright Act, 1957.`,
         ];
       default:
         return [
           `${titleFor(slug)} — ${common.date}`,
-          `Applicant: ${common.applicantName || ""}, ${common.address || ""}`,
+          `Applicant: ${common.applicantName || "[APPLICANT NAME]"}, ${common.address || "[ADDRESS]"}`,
         ];
-
     }
   }, [slug, common, spec]);
 
   return (
-    <div className="whitespace-pre-wrap text-sm leading-6">
-      {lines.join("\n")}
+    <div className="space-y-4 font-serif text-slate-800 text-sm leading-relaxed">
+      {lines.map((line, i) => (
+        <p key={i} className={i === 0 ? "font-bold text-center text-base uppercase text-slate-900 pb-2 border-b border-slate-200" : ""}>
+          {line}
+        </p>
+      ))}
     </div>
   );
 }
@@ -181,7 +184,7 @@ function NewDocumentContent() {
         content: { common, spec: specState },
         status: "draft",
       });
-      alert("Document saved!");
+      alert("Document saved successfully!");
       router.push("/documents");
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "Unknown error";
@@ -191,90 +194,193 @@ function NewDocumentContent() {
     }
   };
 
-  const categoryOptions = CATEGORIES.map((c) => (
-    <option key={c.slug} value={c.slug}>
-      {c.name}
-    </option>
-  ));
-
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Create a Document</h1>
-        <Link href="/documents" className="text-sm underline underline-offset-4">Back to Documents</Link>
-      </div>
-      <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Select a category and fill in the details. A live preview is shown on the right. Use Print to save as PDF.</p>
-
-      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {/* Left: Form */}
-        <div className="rounded-lg border bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="grid grid-cols-1 gap-3">
-            <label className="text-sm">Category
-              <select className="mt-1 w-full rounded-md border px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900" value={slug} onChange={(e) => resetForSlug(e.target.value)}>
-                {categoryOptions}
-              </select>
-            </label>
-
-            <label className="text-sm">Applicant/Party Name
-              <input className="mt-1 w-full rounded-md border px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900" value={common.applicantName} onChange={(e) => setCommon({ ...common, applicantName: e.target.value })} />
-            </label>
-            <label className="text-sm">Address
-              <input className="mt-1 w-full rounded-md border px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900" value={common.address} onChange={(e) => setCommon({ ...common, address: e.target.value })} />
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="text-sm">City
-                <input className="mt-1 w-full rounded-md border px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900" value={common.city} onChange={(e) => setCommon({ ...common, city: e.target.value })} />
-              </label>
-              <label className="text-sm">Date
-                <input type="date" className="mt-1 w-full rounded-md border px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900" value={common.date} onChange={(e) => setCommon({ ...common, date: e.target.value })} />
-              </label>
-            </div>
-
-            {/* Category-specific */}
-            {fields.length > 0 && <div className="mt-2 border-t pt-3 text-sm dark:border-zinc-800">Category fields</div>}
-            {fields.map((f) => (
-              <label key={f.key} className="text-sm">
-                {f.label}
-                <input
-                  className="mt-1 w-full rounded-md border px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900"
-                  placeholder={f.placeholder}
-                  value={specState[f.key] || ""}
-                  onChange={(e) => setSpecValue(f.key, e.target.value)}
-                />
-              </label>
-            ))}
-
-            <div className="mt-3 flex flex-wrap gap-2 items-center">
-              <button
-                type="button"
-                className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
-                onClick={() => window.print()}
-              >
-                Print / Save PDF
-              </button>
-              <button
-                type="button"
-                className="rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-zinc-900 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 disabled:opacity-50 transition-colors"
-                onClick={saveDocument}
-                disabled={isSaving}
-              >
-                {isSaving ? "Saving..." : "Save Draft"}
-              </button>
-              <Link href={`/documents/${slug}`} className="ml-auto text-sm underline underline-offset-4 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">View details</Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Preview */}
-        <div className="rounded-lg border bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-          <h2 className="mb-2 text-lg font-medium">Preview — {titleFor(slug)}</h2>
-          <div className="rounded-md border p-3 text-sm leading-6 dark:border-zinc-800">
-            <Template slug={slug} common={common} spec={specState} />
-          </div>
-          <p className="mt-3 text-xs text-zinc-600 dark:text-zinc-400">
-            Note: This is a basic template for guidance only. For critical matters, consult a verified lawyer.
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      
+      {/* Header */}
+      <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">AI Document Builder</span>
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight mt-1">
+            Create Legal <span className="gradient-text">Document</span>
+          </h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Fill in the details on the left. The ready-to-print legal preview updates in real time.
           </p>
         </div>
+        <Link href="/documents" className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-700">
+          ← Back to Documents
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+        
+        {/* Left 6 Cols: Form Inputs */}
+        <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-5">
+          <div className="space-y-4">
+            
+            <div>
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Legal Category
+              </label>
+              <select
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm font-medium outline-none focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-500/20 transition-all duration-200 cursor-pointer"
+                value={slug}
+                onChange={(e) => resetForSlug(e.target.value)}
+              >
+                {CATEGORIES.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Applicant / Party Name
+                </label>
+                <input
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm outline-none focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-500/20 transition-all duration-200"
+                  placeholder="Full Legal Name"
+                  value={common.applicantName}
+                  onChange={(e) => setCommon({ ...common, applicantName: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Address
+                </label>
+                <input
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm outline-none focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-500/20 transition-all duration-200"
+                  placeholder="Residential / Office Address"
+                  value={common.address}
+                  onChange={(e) => setCommon({ ...common, address: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  City
+                </label>
+                <input
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm outline-none focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-500/20 transition-all duration-200"
+                  placeholder="e.g. Hyderabad"
+                  value={common.city}
+                  onChange={(e) => setCommon({ ...common, city: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Execution Date
+                </label>
+                <input
+                  type="date"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm outline-none focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-500/20 transition-all duration-200"
+                  value={common.date}
+                  onChange={(e) => setCommon({ ...common, date: e.target.value })}
+                />
+              </div>
+            </div>
+
+            {/* Category specific fields */}
+            {fields.length > 0 && (
+              <div className="pt-3 border-t border-slate-100">
+                <p className="text-xs font-bold text-violet-700 uppercase tracking-wider mb-3">
+                  Specific Template Fields
+                </p>
+                <div className="space-y-3">
+                  {fields.map((f) => (
+                    <div key={f.key}>
+                      <label className="block text-xs font-medium text-slate-600 mb-1">
+                        {f.label}
+                      </label>
+                      <input
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm outline-none focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-500/20 transition-all duration-200"
+                        placeholder={f.placeholder || f.label}
+                        value={specState[f.key] || ""}
+                        onChange={(e) => setSpecValue(f.key, e.target.value)}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Action Buttons */}
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3 items-center">
+            <button
+              type="button"
+              className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-bold text-white shadow-md transition-all duration-200 cursor-pointer"
+              style={{ background: "hsl(252,100%,62%)" }}
+              onClick={() => window.print()}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect width="12" height="8" x="6" y="14" />
+              </svg>
+              Print / Export PDF
+            </button>
+
+            <button
+              type="button"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-all duration-200 cursor-pointer"
+              onClick={saveDocument}
+              disabled={isSaving}
+            >
+              {isSaving ? "Saving..." : "Save Draft"}
+            </button>
+
+            <Link
+              href={`/documents/${slug}`}
+              className="ml-auto text-xs font-semibold text-slate-500 hover:text-violet-600"
+            >
+              View Guidance →
+            </Link>
+          </div>
+        </div>
+
+        {/* Right 6 Cols: Realistic Ready-to-Print Document Preview */}
+        <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-lg relative overflow-hidden">
+          
+          {/* Official Seal Watermark */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none">
+            <svg width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+
+          <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <h2 className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+                Live Document Preview
+              </h2>
+            </div>
+            <span className="text-[10px] font-semibold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-full">
+              Indian Legal Standard
+            </span>
+          </div>
+
+          {/* Paper Sheet Preview Container */}
+          <div className="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/60 min-h-[380px] shadow-inner relative">
+            <Template slug={slug} common={common} spec={specState} />
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+            <span>VidhiSahayak Auto-Draft Engine</span>
+            <span>Verify with a advocate for critical matters</span>
+          </div>
+        </div>
+
       </div>
     </div>
   );
@@ -282,14 +388,14 @@ function NewDocumentContent() {
 
 export default function NewDocumentPage() {
   return (
-    <Suspense fallback={
-      <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="flex items-center gap-2 text-sm text-slate-500">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-6xl px-4 py-16 text-center text-slate-500">
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-violet-600 border-t-transparent mx-auto mb-2" />
           Loading document builder...
         </div>
-      </div>
-    }>
+      }
+    >
       <NewDocumentContent />
     </Suspense>
   );

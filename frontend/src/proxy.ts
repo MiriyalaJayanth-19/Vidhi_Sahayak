@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * Routes that require authentication.
  * Unauthenticated users hitting these paths are redirected to /auth/signin.
  */
-const PROTECTED_PREFIXES = ["/dashboard", "/documents"];
+const PROTECTED_PREFIXES = ["/dashboard"];
 
 /**
  * Routes that authenticated users should NOT see (redirect to /dashboard).

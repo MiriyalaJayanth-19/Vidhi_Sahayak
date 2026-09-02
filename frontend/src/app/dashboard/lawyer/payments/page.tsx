@@ -1,87 +1,58 @@
-export default function LawyerPaymentsPage() {
-  const pending = [
-    { id: "P-204", client: "Ravi Kumar", amount: 2500, service: "Consultation", date: "2025-10-20" },
-  ];
-  const completed = [
-    { id: "P-201", client: "Meera Shah", amount: 3500, service: "Document Draft", date: "2025-10-10" },
-    { id: "P-198", client: "Anil Singh", amount: 1500, service: "Affidavit Guidance", date: "2025-09-29" },
-  ];
-  const totalPending = pending.reduce((s, p) => s + p.amount, 0);
-  const totalCompleted = completed.reduce((s, p) => s + p.amount, 0);
-  return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-2xl font-semibold">Payments</h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Track pending and completed payouts.</p>
+"use client";
 
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        <div className="rounded-lg border bg-white p-4 text-sm dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="text-zinc-500">Pending amount</div>
-          <div className="mt-1 text-xl font-semibold">₹{totalPending}</div>
+import Link from "next/link";
+
+export default function LawyerPaymentsPage() {
+  const payouts = [
+    { id: "PAY-9041", date: "Sep 01, 2026", amount: "₹14,500", status: "Transferred", bank: "HDFC Bank (•••• 4012)" },
+    { id: "PAY-8820", date: "Aug 15, 2026", amount: "₹18,200", status: "Transferred", bank: "HDFC Bank (•••• 4012)" },
+    { id: "PAY-8711", date: "Aug 01, 2026", amount: "₹15,800", status: "Transferred", bank: "HDFC Bank (•••• 4012)" },
+  ];
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <div className="flex items-center justify-between">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-widest text-emerald-600">Earnings &amp; Payouts</span>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight mt-1">Payment History</h1>
         </div>
-        <div className="rounded-lg border bg-white p-4 text-sm dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="text-zinc-500">Completed payouts</div>
-          <div className="mt-1 text-xl font-semibold">₹{totalCompleted}</div>
+        <Link href="/dashboard/lawyer" className="text-xs font-semibold text-violet-600 hover:text-violet-700">
+          ← Back to Dashboard
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p className="text-xs font-bold text-slate-500 uppercase">Available Payout</p>
+          <p className="text-3xl font-black text-violet-700 mt-1">₹4,800</p>
+          <p className="text-[11px] text-slate-400 mt-1">Next payout: Sep 15</p>
         </div>
-        <div className="rounded-lg border bg-white p-4 text-sm dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="text-zinc-500">Next payout</div>
-          <div className="mt-1 text-xl font-semibold">In 3 days</div>
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p className="text-xs font-bold text-slate-500 uppercase">Total Earned</p>
+          <p className="text-3xl font-black text-slate-900 mt-1">₹48,500</p>
+          <p className="text-[11px] text-slate-400 mt-1">100% direct bank deposit</p>
+        </div>
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p className="text-xs font-bold text-slate-500 uppercase">Payout Method</p>
+          <p className="text-sm font-bold text-slate-900 mt-1">HDFC Bank (•••• 4012)</p>
+          <p className="text-[11px] text-emerald-600 font-semibold mt-1">✓ Verified Account</p>
         </div>
       </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <div>
-          <h2 className="mb-2 text-base font-medium">Pending</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b bg-zinc-50 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-                  <th className="px-3 py-2">ID</th>
-                  <th className="px-3 py-2">Client</th>
-                  <th className="px-3 py-2">Service</th>
-                  <th className="px-3 py-2">Amount</th>
-                  <th className="px-3 py-2">Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pending.map((p) => (
-                  <tr key={p.id} className="border-b last:border-0 dark:border-zinc-800">
-                    <td className="px-3 py-2 font-mono text-xs">{p.id}</td>
-                    <td className="px-3 py-2">{p.client}</td>
-                    <td className="px-3 py-2">{p.service}</td>
-                    <td className="px-3 py-2">₹{p.amount}</td>
-                    <td className="px-3 py-2">{p.date}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div>
-          <h2 className="mb-2 text-base font-medium">Completed</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b bg-zinc-50 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-                  <th className="px-3 py-2">ID</th>
-                  <th className="px-3 py-2">Client</th>
-                  <th className="px-3 py-2">Service</th>
-                  <th className="px-3 py-2">Amount</th>
-                  <th className="px-3 py-2">Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                {completed.map((p) => (
-                  <tr key={p.id} className="border-b last:border-0 dark:border-zinc-800">
-                    <td className="px-3 py-2 font-mono text-xs">{p.id}</td>
-                    <td className="px-3 py-2">{p.client}</td>
-                    <td className="px-3 py-2">{p.service}</td>
-                    <td className="px-3 py-2">₹{p.amount}</td>
-                    <td className="px-3 py-2">{p.date}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+        <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Past Transfers</h2>
+        <div className="divide-y divide-slate-100">
+          {payouts.map((p) => (
+            <div key={p.id} className="py-4 first:pt-0 last:pb-0 flex items-center justify-between">
+              <div>
+                <p className="text-xs font-bold text-slate-900">{p.amount} — {p.bank}</p>
+                <p className="text-[11px] text-slate-400">{p.id} • {p.date}</p>
+              </div>
+              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+                {p.status}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
